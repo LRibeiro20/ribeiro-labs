@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Luis Ribeiro | Full Stack Engineer & AI Developer",
-  description: "Portfolio of Luis Ribeiro — Full Stack Engineer & AI Developer specializing in Private AI Cloud infrastructure, MLOps, and production-grade ML pipelines.",
+  title: "Luis Ribeiro | Senior Software Engineer",
+  description: "Portfolio of Luis Ribeiro — Senior Software Engineer with 4+ years delivering production software across backend, mobile, web, cloud, and AI. Experienced in enterprise integrations including Daon IdentityX biometric systems, Google Cloud, Python, TypeScript, React, and React Native.",
   icons: {
     icon: "/logo.png",
   },

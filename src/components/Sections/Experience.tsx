@@ -11,26 +11,35 @@ export default function Experience() {
       period: "Jun 2025 - Present",
       location: "Hybrid",
       description: [
-        "Architect and maintain scalable backend systems using Python and Flask, with a focus on secure authentication, document processing, messaging, and enterprise integrations.",
-        "Design and implement REST APIs and microservices supporting production applications and AI-powered workflows.",
-        "Develop Retrieval-Augmented Generation (RAG) pipelines using Google Cloud Vertex AI RAG Engine to enable AI-powered question answering over legal gazettes and user-uploaded documents.",
-        "Design event-driven and asynchronous workflows using Google Cloud Run and Cloud Scheduler Jobs for document ingestion and AI processing.",
-        "Build secure document processing pipelines integrating Flask services, Google Cloud Storage, and Vertex AI RAG.",
-        "Automate CI/CD workflows using GitHub Actions for containerized microservices deployed to Google Cloud Run, including environment configuration, secret management, and container image versioning.",
-        "Troubleshoot and support production systems, investigating integration, API, deployment, and application-level issues.",
-        "Develop and support enterprise biometric identity and authentication solutions using Daon IdentityX.",
+        "Own architecture and end-to-end delivery as the sole engineer across Python backends, Android, AI applications, cloud infrastructure, integrations, testing, deployment, and production support.",
+        "Lead the Android application for a production biometric identification platform deployed across 20 BCI branches, integrating Daon IdentityX for document verification, selfie matching, biometric capture, liveness, face recognition, and QR workflows",
+        "Designed and implemented the integration between BCI's CAS-based SSO and IdentityX, enabling authentication through existing enterprise identity infrastructure without requiring Active Directory.",
+        "Built and shipped 3 production Python backend services with Flask and REST APIs on Google Cloud, supporting authentication, document processing, messaging, and enterprise workflows.",
+        "Designed asynchronous, event-driven workflows with Cloud Run, Pub/Sub, and Cloud Scheduler, including scheduled ingestion pipelines for legal documents.",
+        "Architected and delivered an AI-powered legal research platform used by 68 users, owning the Flask backend, React application, and Vertex AI RAG architecture.",
+        "Built ingestion and retrieval pipelines for ~1,000 legal documents and automated daily legal-gazette ingestion, reducing research workflows that could take up to a day to minutes.",
         "Develop and integrate Java-based services and Android applications with biometric identity and authentication platforms.",
+        "Added Redis caching and cloud-native processing to improve backend responsiveness; production services handle 100+ requests/day",
         "Implement and maintain microservices responsible for integrating mobile applications, biometric SDKs, backend services, and enterprise systems.",
         "Support client implementations by troubleshooting integration issues, customizing solutions, and assisting with deployment and production support.",
-        "Work with enterprise and banking-related clients, including BCI-related biometric identity solutions."
+        "Work with enterprise and banking-related clients, including BCI-related biometric identity solutions.",
+        "stablished containerized CI/CD with Docker and GitHub Actions for production deployments to Google Cloud Run; collaborate directly with enterprise stakeholders from requirements through production support."
       ]
     },
     {
-      company: "MozDigitalHub",
+      company: "freelancer.com",
       role: "Artificial Intelligence Engineer",
       period: "Apr 2024 - Feb 2025",
       location: "EMEA · Remote",
-      description: []
+      description: [
+        "Collaborated with 15+ clients to deliver AI-powered features and custom ML models, integrating generative AI services and production ML pipelines into existing applications.",
+        "Designed and implemented Flask-based APIs to expose machine learning models and AI capabilities, enabling seamless integration with customer applications.",
+        "Developed a machine-learning recommendation system that improved user engagement and content discovery for a key client.",
+        "Designed Flask APIs that exposed ML models and AI capabilities through maintainable backend interfaces, enabling existing applications to consume AI functionality.",
+        "Integrated Gemini-based generative AI capabilities into diverse customer products, enhancing application functionality with advanced language understanding and content generation.",
+        "Delivered end-to-end machine learning projects including data processing, model training, API development, testing, debugging, and deployment into production environments.",
+        "Provided technical consultation and guidance to clients on AI strategy, model selection, and integration best practices, ensuring successful adoption of AI-driven features."
+      ]
     },
     {
       company: "BoleiaChain",
@@ -54,7 +63,10 @@ export default function Experience() {
       role: "Software Developer",
       period: "May 2023 - Feb 2024",
       location: "Maputo, Mozambique",
-      description: []
+      description: [
+        "Built production backend and web applications with Python, designing REST APIs, backend services, data-processing workflows, and third-party integrations for business and enterprise use cases.",
+        "Owned features through development, testing, debugging, maintenance, and production delivery across the software lifecycle."
+      ]
     },
     {
       company: "Upgrade Consultorias, Lda",

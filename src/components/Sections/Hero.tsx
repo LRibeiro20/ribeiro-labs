@@ -20,7 +20,7 @@ export default function Hero() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
             </span>
-            Available for MLOps & Agentic Systems Architecture
+            Available for Senior Software Engineering Roles
           </div>
         </motion.div>
 
@@ -30,7 +30,7 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.4 }}
           className="text-5xl md:text-7xl font-bold tracking-tight mb-6"
         >
-          Building <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Production-Ready</span> AI Systems
+          Shipping <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Production Software</span> End to End
         </motion.h1>
 
         <motion.p 
@@ -39,7 +39,16 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.6 }}
           className="text-lg md:text-xl text-white/60 mb-10 max-w-2xl mx-auto"
         >
-          I build and scale end-to-end AI architectures that move beyond experimentation into real-world, high-reliability production environments.
+          Senior Software Engineer with 4+ years delivering production systems across backend, mobile, web, cloud, and AI — including integrating{" "}
+          <a
+            href="https://www.daon.com/products/identityx/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-white/90 underline underline-offset-2 decoration-white/30 hover:decoration-white/80 transition-colors"
+          >
+            Daon IdentityX
+          </a>{" "}
+          into a live biometric identification platform deployed across 20 BCI branches.
         </motion.p>
 
         <motion.div 

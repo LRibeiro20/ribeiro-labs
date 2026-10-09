@@ -1,24 +1,24 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Server, Brain, ShieldCheck } from "lucide-react";
+import { Server, Fingerprint, Layers } from "lucide-react";
 
 export default function About() {
   const skills = [
     {
       icon: <Server className="text-primary mb-4" size={32} />,
-      title: "Private AI Cloud",
-      desc: "Architecting resilient offline infrastructure using Kubernetes (RKE2), Docker, and MinIO."
+      title: "Cloud-Native Backend Delivery",
+      desc: "Designing and shipping production backend services on Google Cloud — Cloud Run, Pub/Sub, Cloud Scheduler — with Docker, CI/CD, and REST APIs handling real enterprise workloads."
     },
     {
-      icon: <Brain className="text-accent mb-4" size={32} />,
-      title: "MLOps & Agents",
-      desc: "Deploying production-grade ML pipelines and agentic workflows with KubeRay and MLflow."
+      icon: <Fingerprint className="text-accent mb-4" size={32} />,
+      title: "Enterprise Integrations",
+      desc: "Integrating mission-critical identity and biometric systems — including Daon IdentityX for document verification, liveness detection, face recognition, and SSO — into production platforms serving financial institutions."
     },
     {
-      icon: <ShieldCheck className="text-primary mb-4" size={32} />,
-      title: "Full Stack Engineering",
-      desc: "Building scalable backend services in Flask and cross-platform mobile apps with React Native."
+      icon: <Layers className="text-primary mb-4" size={32} />,
+      title: "Full-Stack & Mobile Engineering",
+      desc: "Owning end-to-end delivery across API design, Python backends, React web apps, and React Native mobile applications — from architecture through production support."
     }
   ];
 
@@ -35,16 +35,7 @@ export default function About() {
           <h2 className="text-3xl md:text-5xl font-bold mb-8">About Me</h2>
           <div className="text-white/70 max-w-4xl mx-auto text-lg space-y-6 text-left">
             <p>
-              I build and scale end-to-end AI systems that move beyond experimentation into real-world, high-reliability production environments. My work focuses on architecting intelligent systems powered by large language models, retrieval-augmented generation (RAG), and agentic workflows, with strong emphasis on performance, observability, and cost-efficient scaling.
-            </p>
-            <p>
-              I have deep experience engineering backend systems in Python (FastAPI/Flask), designing cloud-native architectures on GCP, and delivering robust cross-platform applications using React Native (Expo). My engineering approach prioritizes system design, scalability, and reliability over isolated model experimentation.
-            </p>
-            <p>
-              My core expertise includes LLM integration, AI orchestration, retrieval systems, vector search, and production AI infrastructure. I specialize in identifying and solving bottlenecks across AI pipelines—from retrieval quality and latency optimization to prompt and context engineering.
-            </p>
-            <p>
-              I operate at the intersection of software engineering and applied AI, building systems that transform state-of-the-art AI capabilities into dependable, production-ready products at scale.
+             Software Engineer with 4+ years of experience building and delivering production software across backend, mobile, web, cloud, AI, and enterprise environments. Sole engineer at a software-solutions company, owning architecture and end-to-end delivery across application development, API design, third-party integrations, cloud infrastructure, testing, deployment, and production support. Experienced with Python, Java, TypeScript, React, React Native, PostgreSQL, Redis, Google Cloud, distributed systems, and AI/ML applications.
             </p>
           </div>
         </motion.div>

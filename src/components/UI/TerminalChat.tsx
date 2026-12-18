@@ -36,7 +36,10 @@ export default function TerminalChat() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message: userMsg, history: messages.map(m => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })) })
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.error || `Chat request failed (${res.status}).`);
+      }
       
       let replyText = data.reply || "Error fetching response.";
       
@@ -49,8 +52,9 @@ export default function TerminalChat() {
       }
 
       setMessages(prev => [...prev, { role: "assistant", content: replyText }]);
-    } catch (e) {
-      setMessages(prev => [...prev, { role: "assistant", content: "Connection to Agent failed." }]);
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : "Connection to Agent failed.";
+      setMessages(prev => [...prev, { role: "assistant", content: errorMessage }]);
     } finally {
       setIsLoading(false);
     }

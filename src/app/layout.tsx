@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import Script from "next/script";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 
@@ -23,7 +22,6 @@ export const metadata: Metadata = {
 };
 
 import Navbar from "@/components/Layout/Navbar";
-import TurnstileWidget from "@/components/UI/TurnstileWidget";
 
 export default function RootLayout({
   children,
@@ -35,13 +33,9 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <head>
-        <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" strategy="afterInteractive" />
-      </head>
       <body className="min-h-full flex flex-col">
         <Navbar />
         {children}
-        <TurnstileWidget />
         <SpeedInsights />
       </body>
     </html>

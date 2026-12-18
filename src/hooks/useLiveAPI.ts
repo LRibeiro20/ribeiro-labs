@@ -1,7 +1,6 @@
 "use client";
 
-import { useState, useCallback, useRef, useEffect } from "react";
-import { GoogleGenAI } from "@google/genai"; // Removed, using native WebSocket to proxy
+import { useState, useCallback, useRef } from "react";
 import { useAgenticNavigator } from "./useAgenticNavigator";
 
 // Buffer threshold: accumulate 2048 samples before sending (~128ms at 16kHz).
@@ -13,7 +12,7 @@ export function useLiveAPI() {
   const [isProcessing, setIsProcessing] = useState(false);
   const [transcript, setTranscript] = useState("");
   
-  const sessionRef = useRef<any>(null);
+  const sessionRef = useRef<WebSocket | null>(null);
   const audioContextRef = useRef<AudioContext | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const processorRef = useRef<AudioWorkletNode | null>(null);
@@ -68,7 +67,7 @@ export function useLiveAPI() {
   }, []);
 
   // --- CAPTURE: Buffered to 2048 samples before sending ---
-  const startAudioCapture = async () => {
+  const startAudioCapture = useCallback(async () => {
     try {
       streamRef.current = await navigator.mediaDevices.getUserMedia({ audio: true });
       
@@ -154,9 +153,9 @@ export function useLiveAPI() {
     } catch(e) {
       console.error("Microphone access denied or error capturing audio", e);
     }
-  };
+  }, []);
 
-  const stopAudioCapture = () => {
+  const stopAudioCapture = useCallback(() => {
     if (processorRef.current) {
       processorRef.current.disconnect();
       processorRef.current = null;
@@ -166,7 +165,24 @@ export function useLiveAPI() {
       streamRef.current = null;
     }
     // Don't close AudioContext here — disconnect() handles it
-  };
+  }, []);
+
+  const disconnect = useCallback(() => {
+    if (sessionRef.current) {
+      try {
+        sessionRef.current.close();
+      } catch {}
+      sessionRef.current = null;
+    }
+    stopAudioCapture();
+    if (audioContextRef.current) {
+      audioContextRef.current.close();
+      audioContextRef.current = null;
+    }
+    setIsConnected(false);
+    setIsProcessing(false);
+    setTranscript("");
+  }, [stopAudioCapture]);
 
   const connect = useCallback(async () => {
     try {
@@ -178,7 +194,11 @@ export function useLiveAPI() {
       audioContextRef.current = new AudioContext({ sampleRate: 16000 });
 
       // Connect directly to the Python FastAPI WebSocket endpoint (Next.js rewrites do not proxy WS upgrades)
-      const aiServerUrl = process.env.NEXT_PUBLIC_AI_SERVER_URL;
+      const configResponse = await fetch("/api/live-config", { cache: "no-store" });
+      if (!configResponse.ok) {
+        throw new Error("Could not load live audio server configuration");
+      }
+      const { aiServerUrl } = await configResponse.json();
       const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
       const wsUrl = aiServerUrl
         ? `${aiServerUrl.replace(/^http/, 'ws').replace(/\/$/, '')}/ws/live`
@@ -230,7 +250,7 @@ export function useLiveAPI() {
         console.error("WebSocket Error:", e);
       };
 
-      ws.onclose = (e) => {
+      ws.onclose = () => {
         disconnect();
       };
       
@@ -242,22 +262,7 @@ export function useLiveAPI() {
       }
       setIsProcessing(false);
     }
-  }, [processAction, playAudioChunk]);
-
-  const disconnect = useCallback(() => {
-    if (sessionRef.current) {
-      try { sessionRef.current.close(); } catch(e) {}
-      sessionRef.current = null;
-    }
-    stopAudioCapture();
-    if (audioContextRef.current) {
-      audioContextRef.current.close();
-      audioContextRef.current = null;
-    }
-    setIsConnected(false);
-    setIsProcessing(false);
-    setTranscript("");
-  }, []);
+  }, [processAction, playAudioChunk, disconnect, startAudioCapture]);
 
   const toggleListen = useCallback(() => {
     if (isConnected) disconnect();

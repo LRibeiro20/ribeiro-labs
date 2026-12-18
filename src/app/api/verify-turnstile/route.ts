@@ -47,8 +47,12 @@ export async function POST(request: Request) {
 
       return response;
     } else {
-      console.error("Turnstile verification failed:", outcome);
-      return NextResponse.json({ error: 'Invalid Turnstile token' }, { status: 403 });
+      const errorCodes = Array.isArray(outcome["error-codes"]) ? outcome["error-codes"] : [];
+      console.error("Turnstile verification failed:", { errorCodes, hostname: outcome.hostname });
+      return NextResponse.json(
+        { error: 'Invalid Turnstile token', errorCodes },
+        { status: 403 },
+      );
     }
 
   } catch (error) {

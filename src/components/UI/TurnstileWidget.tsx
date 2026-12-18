@@ -2,12 +2,18 @@
 
 import { useEffect, useState } from "react";
 
+declare global {
+  interface Window {
+    onTurnstileSuccess?: (token: string) => Promise<void>;
+  }
+}
+
 export default function TurnstileWidget() {
   const [verified, setVerified] = useState(false);
 
   useEffect(() => {
     // Define the global callback function that Turnstile will call upon success
-    (window as any).onTurnstileSuccess = async (token: string) => {
+    window.onTurnstileSuccess = async (token: string) => {
       try {
         const res = await fetch("/api/verify-turnstile", {
           method: "POST",
@@ -19,11 +25,16 @@ export default function TurnstileWidget() {
           // If successful, the server set an HTTP-only cookie. We can hide the widget.
           setVerified(true);
         } else {
-          console.error("Turnstile backend verification failed.");
+          const result = await res.json().catch(() => ({}));
+          console.error("Turnstile backend verification failed:", result);
         }
       } catch (err) {
         console.error("Error verifying turnstile token", err);
       }
+    };
+
+    return () => {
+      delete window.onTurnstileSuccess;
     };
   }, []);
 

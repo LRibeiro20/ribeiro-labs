@@ -6,7 +6,20 @@ export async function middleware(request: NextRequest) {
   // Only intercept /api/* and /api-proxy/* routes
   if (request.nextUrl.pathname.startsWith('/api/') || request.nextUrl.pathname.startsWith('/api-proxy/')) {
     
-    // Explicitly allow the Turnstile verification endpoint itself
+    // Block browser requests initiated by another origin. Requests without these
+    // browser headers still need the signed Turnstile session checked below.
+    const origin = request.headers.get('origin');
+    if (origin && origin !== request.nextUrl.origin) {
+      return NextResponse.json({ error: 'Forbidden: cross-origin request' }, { status: 403 });
+    }
+
+    const fetchSite = request.headers.get('sec-fetch-site');
+    if (fetchSite && fetchSite !== 'same-origin') {
+      return NextResponse.json({ error: 'Forbidden: cross-origin request' }, { status: 403 });
+    }
+
+    // The verification endpoint must be reachable before the clearance cookie exists.
+    // Its handler still validates the token directly with Cloudflare.
     if (request.nextUrl.pathname === '/api/verify-turnstile') {
       return NextResponse.next();
     }

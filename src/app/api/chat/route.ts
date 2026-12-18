@@ -5,14 +5,14 @@ export async function POST(request: Request) {
   try {
     const { message, history } = await request.json();
 
-    // Use the backend runtime variable instead of a NEXT_PUBLIC_ one to prevent Next.js from inlining 'undefined' at build time
-    const apiUrl = process.env.AI_PROXY_TARGET;
+    const apiUrl = process.env.AI_PROXY_TARGET || "http://127.0.0.1:8000";
     const response = await fetch(`${apiUrl}/api/chat`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
       },
-      body: JSON.stringify({ message, history })
+      body: JSON.stringify({ message, history }),
+      signal: AbortSignal.timeout(25000),
     });
 
     if (!response.ok) {

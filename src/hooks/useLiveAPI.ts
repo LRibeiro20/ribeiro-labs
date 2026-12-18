@@ -177,9 +177,12 @@ export function useLiveAPI() {
       // the context from being permanently suspended.
       audioContextRef.current = new AudioContext({ sampleRate: 16000 });
 
-      // Connect to Python FastAPI proxy via Next.js Rewrite
+      // Connect directly to the Python FastAPI WebSocket endpoint (Next.js rewrites do not proxy WS upgrades)
+      const aiServerUrl = process.env.NEXT_PUBLIC_AI_SERVER_URL;
       const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-      const wsUrl = `${protocol}//${window.location.host}/api-proxy/ws/live`;
+      const wsUrl = aiServerUrl
+        ? `${aiServerUrl.replace(/^http/, 'ws').replace(/\/$/, '')}/ws/live`
+        : `${protocol}//${window.location.host}/api-proxy/ws/live`;
       const ws = new WebSocket(wsUrl);
       sessionRef.current = ws;
 

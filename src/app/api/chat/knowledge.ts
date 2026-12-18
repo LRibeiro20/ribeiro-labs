@@ -46,6 +46,8 @@ IU International University of Applied Sciences, Germany (Graduated: 2025)
   - django-blog, chat3.0.
 
 ## Featured Portfolio Projects
+- METIX Switch Simulator (https://github.com/LRibeiro20/metix-switch-sim): Fault-tolerant ISO 8583 & REST instant payment switch simulator modeled on Mozambique's METIX / SIMOrede infrastructure (Banco de Moçambique Notice No. 1/GBM/2026). Built with FastAPI, PostgreSQL 16 (3 isolated DBs), Redis 7, Next.js 15, mTLS + Ed25519, 25s SLA lost-ACK recovery, double-entry MNS settlement, and 3-way reconciliation.
+- LaCarta (https://lacarta-mz.com/): Two-sided digital menu and restaurant discovery platform for Maputo & Matola, Mozambique. Features instant zero-app QR menus, MT budget/allergen/dietary discovery filters, and a B2B SaaS dashboard with PNG/SVG/PDF table QR exports.
 - Sovereign Intelligence: Private AI Cloud infrastructure for secure, scalable MLOps.
 - Voya: Urban mobility platform with offline-resilient architecture (Flask & React Native).
 - IdentityX Integration: Document validation platform for financial services.
